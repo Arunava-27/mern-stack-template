@@ -7,7 +7,12 @@ const app = express();
 app.use(express.json());
 connectDB();
 
-app.use(cors('*'));
+app.use(
+  cors({
+    origin: "http://localhost:5173", // EXACT frontend origin
+    credentials: true               // ALLOW cookies
+  })
+);
 app.use(express.json());
 
 app.get("/api/health", (_, res) => {

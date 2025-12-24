@@ -6,7 +6,7 @@ import { registerUser } from "../../features/auth/authSlice";
 export default function Register() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const token = useSelector(state => state.auth.token);
+  const token = useSelector(state => state.auth.accessToken);
 
   const submit = (e) => {
     e.preventDefault();
